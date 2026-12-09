@@ -932,7 +932,8 @@ function bindGlobal() {
 
   const dlg = $('#credits'), list = $('#credits-list');
   const entries = [...Object.values(PROVINCE_STORIES), ...Object.values(PROVINCE_GALLERY).flat(), ...PHOTOS.map((ph, i) => ({ ...ph, place: IS_FA ? ph.place : EN.grid[i] }))];
-  list.innerHTML = entries.map(p => `<li>${placeOf(p)} — <bdi>${p.by}</bdi>${IS_FA ? '،' : ','} <a href="${p.url}" target="_blank" rel="noopener"><bdi>${p.lic}</bdi></a></li>`).join('');
+  const seen = new Set();
+  list.innerHTML = entries.filter(p => { if (seen.has(p.url)) return false; seen.add(p.url); return true; }).map(p => `<li>${placeOf(p)} — <bdi>${p.by}</bdi>${IS_FA ? '،' : ','} <a href="${p.url}" target="_blank" rel="noopener"><bdi>${p.lic}</bdi></a></li>`).join('');
   $('#open-credits').addEventListener('click', () => dlg.showModal());
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close(); });
 
